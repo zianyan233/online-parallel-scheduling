@@ -7,6 +7,8 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
+doi: "10.5281/zenodo.24930282"
+url: "https://doi.org/10.5281/zenodo.24930282"
 preferred-citation:
   type: unpublished
   title: "A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling"
@@ -16,4 +18,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.24930282"
+  url: "https://doi.org/10.5281/zenodo.24930282"
   notes: "Preprint in data structures and algorithms (cs.DS)."

@@ -1,6 +1,6 @@
 # A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24930282.svg)](https://doi.org/10.5281/zenodo.24930282)
 
 Yuanhongde Wang · cs.DS preprint · December 7, 2026 · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -71,6 +71,6 @@ The checked-in BibTeX bibliography and LaTeX reference data give the first pass 
 
 ## Citation and licenses
 
-Cite the preprint using the preferred citation in [CITATION.cff](CITATION.cff). The Zenodo DOI is pending.
+Cite the preprint using the preferred citation in [CITATION.cff](CITATION.cff) (Zenodo DOI: [`10.5281/zenodo.24930282`](https://doi.org/10.5281/zenodo.24930282)).
 
 The manuscript, TeX source and PDF carry **CC BY 4.0**. The verification code, Lean proofs and certificates carry the **MIT License**. The paper identifies the prior instances used to construct the new bounds. [Paper license](paper/LICENSE) · [Repository license](LICENSE)
