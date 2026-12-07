@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these certificates or verifiers."
+type: software
+title: "A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  month: 12
+  notes: "Preprint in data structures and algorithms (cs.DS)."

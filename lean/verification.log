@@ -1,0 +1,12 @@
+'OnlineParallelScheduling.machineDecomposition' depends on axioms: [propext, Quot.sound]
+'OnlineParallelScheduling.predecessorGap' depends on axioms: [propext]
+'OnlineParallelScheduling.weightedPhaseMinimum' depends on axioms: [propext, Quot.sound]
+'OnlineParallelScheduling.prefixCapacityMono' depends on axioms: [propext]
+'OnlineParallelScheduling.scaleMinimaSum' depends on axioms: [propext]
+'OnlineParallelScheduling.weightedFinalThreshold' depends on axioms: [propext]
+'OnlineParallelScheduling.scaledFinalThreshold' depends on axioms: [propext]
+'OnlineParallelScheduling.collisionThreshold' depends on axioms: [propext, Quot.sound]
+'OnlineParallelScheduling.terminalNumbers' does not depend on any axioms
+'OnlineParallelScheduling.finalLoad' depends on axioms: [propext, Quot.sound]
+'OnlineParallelScheduling.strictGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineParallelScheduling.exactGains' depends on axioms: [propext, Classical.choice, Quot.sound]

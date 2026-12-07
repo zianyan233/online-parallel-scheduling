@@ -1,0 +1,2 @@
+# TeX writes a trailing space after the initial control word.
+paper/main.aux whitespace=-blank-at-eol

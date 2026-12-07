@@ -1,0 +1,29 @@
+{
+  "title": "A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "A deterministic lower bound of 18883/10000 holds for 8192 and 8193 identical machines and every machine count at least 67100672. Explicit adversaries give 4304999/2484899 for four machines and 26745/15074 for six, with exact offline optima at every leaf. The preprint is licensed CC BY 4.0. The verification code and certificates are available under MIT.",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "online scheduling",
+    "identical parallel machines",
+    "makespan",
+    "competitive analysis",
+    "computer-assisted proof",
+    "cs.DS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2611.32565",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

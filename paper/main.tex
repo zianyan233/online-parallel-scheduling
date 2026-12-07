@@ -1,0 +1,362 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Data Structures and Algorithms (cs.DS)}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Certified 1.8883 Lower Bound and Small-Machine Trees\\for Online Parallel Machine Scheduling}
+\author{Yuanhongde Wang\thanks{Generative AI assisted with manuscript preparation, code and formal proofs.
+The accompanying integer packing replay, exhaustive leaf checks and Lean proof transcript document
+the verification supporting the claims.}\\[2pt]
+\small ORCID \href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Any deterministic online makespan algorithm on $8{,}192$ identical machines
+has competitive ratio at least $18883/10000=1.888300$. The gain over the
+value $1.887111$ reported by Xiao and Tan is $0.001189$ at the same machine
+count. A second certificate on $8{,}193$ machines has the same phase minima.
+Combining their offline packings proves the bound for every $m\ge 67{,}100{,}672$.
+For four and six machines, finite adversary trees give respective lower bounds
+of $4304999/2484899$ and $26745/15074$. Their $1{,}144$ and $21{,}393$
+distinct leaf states admit exact offline verification. A five-machine
+construction and three finite randomized lower-bound experiments fall below
+the respective earlier benchmarks.
+\end{abstract}
+
+\section{Problem and results}
+A job arrives with a positive processing time. The scheduler knows the number
+$m$ of identical unit-speed machines and sees the jobs in list order. It must
+assign each job immediately and irrevocably, without knowing the next size
+or the list length. The load of a machine is the sum of its assigned sizes.
+For a nonempty finite list $I$, let $C_A(I)$ be algorithm $A$'s largest load
+and $\OPT_m(I)$ the smallest possible largest load when all of $I$ is known.
+The deterministic competitive ratio is
+\[
+   R_m=\inf_{A\ \mathrm{deterministic}}\ \sup_{I\ne\varnothing}
+          \frac{C_A(I)}{\OPT_m(I)} .
+\]
+The guarantee is multiplicative. For a fixed deterministic algorithm, an
+adversary that observes each placement and stops after finitely many jobs
+determines a particular input list.
+
+\begin{theorem}\label{thm:main}
+Both $R_{8192}$ and $R_{8193}$ are at least $18883/10000$, as is $R_m$
+for every integer $m\ge 67{,}100{,}672$. At four and six machines,
+\[
+ R_4\ge\frac{4304999}{2484899}\approx1.732464378,\qquad
+ R_6\ge\frac{26745}{15074}\approx1.774247048 .
+\]
+\end{theorem}
+
+Xiao and Tan obtained their general bound by packing prefixes of a phased
+list. Their instance I42 has 21 phases before the final job and lists
+$1.88711051$, which rounds to the reported $1.887111$~\cite{xiao,instances}.
+We extend the phased construction to 37 phases. The smaller certificates
+refine Janke's four-machine branching adversary~\cite{janke} and Xiao and
+Tan's six-machine instance I1~\cite{instances}.
+
+\section{Certifying a phased list}
+Fix a rational target $R>1$. The first $N$ phases each contain precisely $m$
+jobs in nondecreasing order of size within that phase. The last job has size
+$F$. Write $r_i$ for the first size of phase $i$, $S_0=0$, and
+$S_i=\sum_{h=1}^i r_h$. A \emph{class} consists of all copies of one size
+within one phase. Let $P_{i,p}$ be the entire input prefix ending at the
+last copy of size $p$ in phase $i$.
+
+\begin{lemma}\label{lem:phase}
+Suppose each $P_{i,p}$ packs into $m$ bins of capacity
+\[
+ B_{i,p}=\left\lfloor\frac{S_i+p}{R}\right\rfloor .
+\]
+If the full list packs at capacity $F$ and $S_N\ge(R-1)F$, then some prefix
+gives the online algorithm a ratio of at least $R$.
+\end{lemma}
+\begin{proof}
+Stop at the first job assigned to a machine that already has a job from its
+phase. Say the new job has size $p$ in phase $i$. Each earlier phase used
+all $m$ machines once, so this machine entered phase $i$ with load at least
+$S_{i-1}$. Its first job in the phase had size at least $r_i$. The collision
+therefore gives load at least $S_i+p$. The issued prefix ends no later than
+$P_{i,p}$, and discarding the remaining copies from its packing gives
+$\OPT_m\le B_{i,p}$. Hence $C_A\ge S_i+p\ge R\OPT_m$ at this stop.
+
+If no collision occurs, every machine enters the last step with load at
+least $S_N$. The final job gives load at least $S_N+F\ge RF$. Its own size
+and the full-list packing together give $\OPT_m=F$.
+\end{proof}
+
+\paragraph{Replaying the packing.}
+Each row of the certificate gives a phase, a size and a multiplicity. The
+checker reads the rows cumulatively, retaining the count of every size
+seen so far. At a class end it opens a bin of capacity $B_{i,p}$ and takes,
+in descending size order, as many remaining jobs of each size as will fit.
+If this produces a pattern with $u_j$ copies of size $j$ and $n_j$ copies
+remain available, the checker can emit
+$\min_{j:u_j>0}\lfloor n_j/u_j\rfloor$ identical bins. It debits all these
+copies, verifies the load of each pattern, and repeats. It accepts a prefix
+only after exhausting the counts, checking total packed work and checking
+that the number of bins is at most $m$. Thus each successful replay constructs
+a feasible offline assignment. The same procedure checks the final prefix at
+capacity $F$.
+
+For example, on $8{,}192$ machines phase 1 consists entirely of jobs of
+size $100000$. The first class of phase 2 has $7{,}021$ jobs of size
+$695256$. Its certified capacity is $\lfloor1490512/R\rfloor=789340$.
+Give each large job a bin. Fill $1{,}170$ more bins with seven small jobs
+apiece and put the last two jobs in one more bin, using $8{,}192$ bins in all.
+A collision anywhere in that class gives load at least $1490512$.
+The full replay yields the following counts.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & Jobs including $F$ & Class ends & Max.\ prefix bins & Final bins\\
+\midrule
+$8{,}192$ & $303{,}105$ & $4{,}309$ & $8{,}192$ & $8{,}185$\\
+$8{,}193$ & $303{,}142$ & $4{,}313$ & $8{,}193$ & $8{,}187$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $R=18883/10000$, the two lists have the same terminal data,
+\begin{align*}
+ S_{37}&=1132053215134816833866863203,\\
+ F&=1274404159782524860820514694 .
+\end{align*}
+In particular $10000 S_{37}-8883 F=3198$. Together with the counts above,
+Lemma~\ref{lem:phase} proves both base cases of Theorem~\ref{thm:main}.
+
+\section{Constructing and combining the lists}
+\paragraph{Choosing the minima.}
+Set $\gamma=8883/10000$. Starting at $r_1=100000$, the generator uses
+\[
+ r_i=\left\lceil\frac{2\gamma r_{i-1}-S_{i-1}}{1-\gamma}\right\rceil
+ \quad(2\le i\le36),\qquad
+ r_{37}=\left\lfloor\frac{S_{36}}{2\gamma-1}\right\rfloor .
+\]
+The first formula gives $S_i/\gamma\ge r_i+2r_{i-1}$, leaving room
+at that scale for a recurring bundle of three jobs. The second gives
+$S_{37}/\gamma\ge2r_{37}$. For each phase let
+$U_i=\lfloor S_i/\gamma\rfloor$. The candidate sizes are
+$r_i+\lfloor j(U_i-r_i)/500\rfloor$ for $j=0,\ldots,500$. At each
+size the generator tests how many copies it can add while obtaining a
+packing of the enlarged prefix at $B_{i,p}$. It retains a tested feasible
+count and advances along the grid until the phase has $m$ jobs.
+It appends $F=U_{37}$. The proof uses the successful packings of the
+saved lists and needs no optimality or monotonicity property of the search.
+
+\begin{lemma}\label{lem:merge}
+Suppose two certificates for Lemma~\ref{lem:phase}, on $u$ and $v$ machines,
+have identical phase minima, final job and target. For nonnegative integers
+$a,b$ with $a+b>0$, the same target has a certificate on $au+bv$ machines.
+\end{lemma}
+\begin{proof}
+In each phase take $a$ copies of the first multiset and $b$ of the second,
+then sort by size. This gives $au+bv$ jobs. Sizes below $r_i$ have zero
+multiplicity in every component, while $r_i$ has positive multiplicity
+in every component used. Consequently the merged phase still starts at
+$r_i$, and its sum of minima through phase $i$ is $S_i$.
+
+At a merged class end $p$, each participating copy contributes its own
+prefix through its greatest size $p'\le p$ in that phase. Such a size exists
+since $r_i\le p$. The component packing uses bins of capacity
+$B_{i,p'}\le B_{i,p}$. Put the packings on disjoint machine sets.
+For the full list, pool the terminal packings of all copies and delete all
+but one final job. This packs the merged input at capacity $F$. Both $S_N$
+and $F$ retain their common values, so the terminal inequality holds.
+\end{proof}
+
+\paragraph{Every sufficiently large machine count.}
+The two files agree in all 37 first sizes and in $F$. Put $u=8192$, so the
+second machine count is $u+1$. For $m\ge u(u-1)$ write $m=qu+t$, where
+$0\le t<u$. Then $q\ge u-1\ge t$, and
+\[
+        m=(q-t)u+t(u+1),\qquad u(u-1)=67{,}100{,}672 .
+\]
+Lemma~\ref{lem:merge} now yields the claimed uniform lower bound, hence
+$\liminf_{m\to\infty}R_m\ge1.8883$. The threshold is sharp for representation
+by these two counts. Its predecessor has residue $u-1$ modulo $u$, requiring at
+least $u-1$ copies of $u+1$, already too many. Other adversaries may cover
+additional counts below this threshold.
+
+\section{Finite adversaries on four and six machines}
+A node records an issued prefix $P$ and a sorted vector $L$ of online loads.
+The root has empty prefix and zero loads. An internal node specifies a job
+$j$, and its edges are labeled by the distinct loads $x$ present before
+assignment. An edge replaces one occurrence of $x$ by $x+j$, sorts the
+loads, and appends $j$ to $P$. This covers placements by a scheduler that
+uses machine labels, history or arbitrary tie-breaking. Nodes with the same
+pair $(P,L)$ can share their remaining subtree. The prefix is part of the
+key since it determines the offline instance.
+
+\paragraph{Search and certification.}
+In a finite trie of candidate input lists, the adversary can stop at a
+nonempty prefix with $\max L\ge c\,\OPT_m(P)$. Otherwise it needs a next
+job for which every placement leads to another winning state. This recursion
+constructs a certificate for target $c$. A separate traversal of the stored
+graph starts from the root, checks each successor and every edge label,
+and requires each revisited node to have the same $(P,L)$. Depth increases
+at every placement. Coverage of all distinct loads therefore guarantees
+that each algorithm reaches one of the checked leaves.
+
+For a leaf claiming optimum $D$, divide its job sizes by their gcd $g$ and
+check that $g$ divides $D$. At capacity $D/g$ the checker constructs a
+feasible packing. At $D/g-1$ it proves infeasibility by trying each
+descending job in every distinct admissible residual capacity, caching
+the sorted residual vector and job index. A failure of the largest-job or
+total-work test also proves infeasibility. All original loads are multiples
+of $g$, so the two tests establish $\OPT_m(P)=D$. Equal leaf prefixes
+reuse that exact result. The following counts refer to the stored graph.
+
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$m$ & Max.\ jobs & Nodes & Leaves & Leaf prefixes & Minimum leaf ratio\\
+\midrule
+4 & 29 & $1{,}627$ & $1{,}144$ & 124 & $4304999/2484899$\\
+5 & 31 & 72 & 36 & 25 & $195899221709/111996194980$\\
+6 & 49 & $29{,}539$ & $21{,}393$ & 41 & $26745/15074$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Four machines.}
+Start with the candidate sequences in Janke's Table~3~\cite{janke}.
+In case 3a(ii) and (iii), shorten job 26 from $12436$ to $12435.99$.
+In 3a(iii) also subtract $0.01$ from jobs 28 and 29. Scale the resulting
+lists by 100 to obtain integers. The common choice at job 26 preserves the
+opportunity to branch at the next placement. In the formerly tight endgame,
+the pair $12413+12435.99$ and the shortened final job both fit at
+$24848.99$. Replaying the other branches is necessary because shortening
+a job can also decrease the online load.
+
+At node 185 (node IDs start at zero), the 29th job gives largest load
+$4304999$ and has size $2484899$. A packing at the latter capacity
+certifies the exact optimum. The minimum across the whole graph exceeds
+Janke's lower bound by
+\[
+   \frac{4304999}{2484899}-\frac{14350}{8283}
+         =\frac{6067}{20582418417}.
+\]
+The trie built from the unmodified candidate sequences loses at this new target.
+
+\paragraph{Six machines.}
+The next job sizes form a single list, so only the stopping decision depends
+on the placements. Instance I1 of Xiao and Tan~\cite{instances} supplied the
+initial sizes. Given a candidate packing of a class end and a trial target
+$c$, each bin yields the linear constraint
+$c\sum_{j\in\mathrm{bin}}p_j\le S_i+p$. At the final prefix use $S_N+F$ on
+the right. Alternating numerical fits of the sizes with new prefix packings
+led to the following phases, followed by the single job $3417010$. Exponents denote multiplicities.
+\[
+\begin{array}{cl@{\qquad}cl}
+ \toprule
+ \text{Phase}&\text{Jobs}&\text{Phase}&\text{Jobs}\\
+ \midrule
+ 1&123^{(6)} &5&27464^{(5)},\ 46283\\
+ 2&299^{(4)},\ 327,\ 545 &6&201825^{(5)},\ 202546\\
+ 3&3227^{(6)} &7&692922^{(5)},\ 747850\\
+ 4&11249^{(5)},\ 11847 &8&1708505^{(5)},\ 2844530\\
+ \bottomrule
+\end{array}
+\]
+\newpage
+\paragraph{A tight six-machine leaf.}
+The minimum occurs, for example, at node
+6052, after only 24 jobs, with sorted loads
+$(3895,14898,14898,14898,14926,26745)$. Its optimum can be checked by
+hand. At capacity $15073$, the six phase-4 jobs need separate machines.
+The machine holding $11847$ cannot take a $3227$, and each of the five
+others can take at most one. This leaves one of the six jobs of size $3227$
+unplaced. At capacity $15074$, pair one $3227$ with each phase-4 job.
+The machine holding $11847$ is full. The five other machines each have
+room for 598. Place the remaining jobs in bundles
+\[
+ (545),\quad (299,299),\quad (299,299),\quad
+ (327,123,123),\quad (123,123,123,123).
+\]
+Thus this leaf gives $26745/15074$ exactly. The full tree establishes the
+same lower bound against every placement, a gain of $324463/47106250000$
+over I1's $1.77424016$. The original I1 list, read at its printed precision,
+fails at the improved target. This completes Theorem~\ref{thm:main}.
+
+\section{Five machines and randomized algorithms}
+For five machines Xiao and Tan give $1+\beta$, where $\beta$ is the unique
+root of $16x^4-46x^3-32x^2-13x+42$ in $(0,1)$~\cite{xiao}. The polynomial
+decreases on this interval. Exact bisection places $\beta$ strictly between
+$0.74915961872$ and $0.74915961873$. Rounding the construction on a
+$10^{-10}$ grid yields the five-machine tree above. Its minimum,
+approximately $1.749159618717$, falls below $1+\beta$, and the same
+list fails at the rounded target $1.74916$. Refitting the five-machine
+phases, exploring 360 seeded variants and trying a placement-dependent
+last phase gave no improvement in the searched families.
+
+For randomized algorithms against an oblivious adversary we use the ratio
+$\mathbb{E}[C_A(I)]/\OPT_m(I)$. Choose a finite distribution in advance over
+stopping prefixes $P_t$ of one list and write $w_t$ for the probability of
+stopping at $t$. For a deterministic policy its average ratio is
+$\sum_t w_t C_A(P_t)/\OPT_m(P_t)$. This can be minimized exactly by a
+backward recursion. At a state with loads $L$ after job $t$, charge
+$w_t\max L/\OPT_m(P_t)$, taking the charge to be zero at times outside
+the support. Add the minimum continuation value over distinct placements
+of job $t+1$, with zero continuation at the last step. Fixing a randomized
+scheduler's tape and averaging shows that the resulting value is a lower
+bound on its worst expected ratio.
+
+\begin{center}
+\begin{tabular}{rlll}
+\toprule
+$m$ & Positive stopping times & Corresponding masses & Minimum average ratio\\
+\midrule
+3 & $7,8,9$ & $(5,7,10)/22$ & $29/22<27/19$\\
+4 & $8,9,10,11$ & $(3,4,6,7)/20$ & $7/5<256/175$\\
+5 & $10,11,12,13,14$ & $(3,4,5,6,8)/26$ & $19/13<3125/2101$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each list begins with $m$ ones and $m$ twos. The remaining jobs are
+$(4,6,10)$, $(4,5,7,9)$ and $(4,5,6,8,10)$, respectively.
+The right-hand comparison in each row is the classical lower bound
+$1/[1-(1-1/m)^m]$~\cite{chen}. Tich\'y improves the three-machine
+benchmark~\cite{tichy}, and Lin proves $e/(e-1)+1/715$ for
+$m\ge10^8$~\cite{lin}. These finite distributions yield no randomized
+improvement. Exact deterministic ratios at the improved machine counts and
+exact randomized ratios for the small cases examined here remain open.
+Rudin and Chandrasekaran established the earlier four-machine lower bound
+$\sqrt{3}$~\cite{rudin}. The four-machine upper bound is $26/15$~\cite{chen},
+and the asymptotic deterministic upper bound is below $1.9201$~\cite{fleischer}.
+
+\newpage
+\section*{Computational artifact}
+From the repository root, \file{scripts/reproduce.sh} regenerates the
+small trees, compares them to the archived data, verifies the archived
+trees and both large lists, and recomputes the exact comparisons and
+randomized values. Its standard output is recorded in
+\file{scripts/results.txt}. The grouped lists and decision graphs are in
+\file{scripts/data/}. A C++17 compiler with signed 128-bit integers and
+Python 3.9 or later suffice. The executable checks use integer and rational
+arithmetic throughout.
+
+The Lean file \file{lean/OnlineParallelScheduling.lean} proves the
+machine-count decomposition, preservation of a common phase minimum under
+weighted multiplicities, monotonicity of the class capacity, scaling of the
+terminal inequality and the exact benchmark comparisons. The file imports
+Lean's standard distribution. The packing and game checks run separately
+in C++ and Python. The repository includes their transcript and the Lean
+axiom report. For the literature comparison, two arXiv queries on titles
+and abstracts covering November 24 to December 7, 2026 returned 72 distinct
+records. No higher deterministic bound in this model was identified in
+that screen. The search terms, counts and titles appear in
+\file{docs/literature_snapshot.txt}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

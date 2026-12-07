@@ -1,0 +1,51 @@
+A Certified 1.8883 Lower Bound and Small-Machine Trees for Online Parallel Machine Scheduling
+Yuanhongde Wang | ORCID 0009-0002-0915-1481 | cs.DS
+2026-12-07
+
+PASS   Paper build from a fresh copy of the indexed checkout
+       pdfTeX 1.40.25, TeX Live 2023/Debian, BibTeX 0.99d
+       cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+       All four commands exited 0. All three TeX passes and BibTeX produced
+       0 errors and 0 warnings. Undefined citations and references, 0.
+       Overfull and underfull boxes, 0. The PDF contains 6 pages.
+       Rebuilt main.aux and main.bbl matched the checked-in copies.
+       PDF metadata, author ORCID link and cited preprint link checked.
+
+PASS   Lean 4.33.1, standard distribution
+       PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/OnlineParallelScheduling.lean
+       Exit 0, warnings 0, unfinished proofs 0. The axiom reports for all
+       12 theorems use only [propext, Classical.choice, Quot.sound].
+       A direct run with the pinned Elan toolchain gave identical output.
+       Transcript in lean/verification.log.
+
+PASS   Exact executable suite from a fresh copy of the indexed checkout
+       CPython 3.12.3 and g++ 13.3.0 with OPENBLAS_NUM_THREADS=1.
+       ./scripts/reproduce.sh > .build/results.txt
+       diff -u scripts/results.txt .build/results.txt
+       Both commands exited 0. The 20-line, 2150-byte transcript also
+       matched the original probe output exactly.
+       Transcript SHA-256
+       19aa12248ae148f6f77d35e9bc97e39cf6e22d89a85894f8fdaa676710909c57
+
+       8192 machines     4309 class-end packings and 8185 terminal bins
+       8193 machines     4313 class-end packings and 8187 terminal bins
+       All 37 phase minima and the single final job match.
+       The bound 18883/10000 applies to both counts and every m >= 67100672.
+       Independent regeneration with large.cpp matched both lists byte for byte.
+
+       4 machines        1144 leaves, 124 distinct leaf prefixes, 4304999/2484899
+       6 machines       21393 leaves,  41 distinct leaf prefixes, 26745/15074
+       All outgoing placements and all exact leaf optima verified.
+       Regenerated small trees matched the three archives byte for byte
+       after decompressing tree6.json.gz. Both unmodified comparison seeds
+       lost at the respective improved target.
+
+       The 36-leaf five-machine tree falls below the prior algebraic bound.
+       Exact randomized distribution values for m = 3, 4, 5 are 29/22, 7/5,
+       and 19/13. Each falls below the classical bound for its machine count.
+
+PASS   CITATION.cff validated against the official CFF 1.2.0 JSON schema.
+       Zenodo JSON parses. Creator, ORCID, license, resource type and title
+       checked against the release metadata. Zenodo DOI pending.
+       The paper carries CC BY 4.0. The code and certificates carry MIT.
+       Correspondence is a local draft in docs/author_email_draft.md.

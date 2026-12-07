@@ -1,0 +1,52 @@
+\begin{thebibliography}{1}
+
+\bibitem{chen}
+Bo~Chen, Andr{\'e} van Vliet, and Gerhard~J. Woeginger.
+\newblock New lower and upper bounds for on-line scheduling.
+\newblock {\em Operations Research Letters}, 16(4):221--230, 1994.
+\newblock
+  \href{https://doi.org/10.1016/0167-6377(94)90071-X}{doi:10.1016/0167-6377(94)90071-X}.
+
+\bibitem{fleischer}
+Rudolf Fleischer and Michaela Wahl.
+\newblock On-line scheduling revisited.
+\newblock {\em Journal of Scheduling}, 3(6):343--353, 2000.
+
+\bibitem{janke}
+Maximilian Janke.
+\newblock Lower bounds above {$\sqrt{3}$} for online makespan minimization on
+  four identical machines.
+\newblock \href{https://arxiv.org/abs/2611.10440v1}{arXiv:2611.10440v1}, 2026.
+
+\bibitem{lin}
+Jianan Lin.
+\newblock An improved lower bound for randomized online scheduling.
+\newblock \href{https://arxiv.org/abs/2611.38209v1}{arXiv:2611.38209v1}, 2026.
+
+\bibitem{rudin}
+John~F. Rudin, III and R.~Chandrasekaran.
+\newblock Improved bounds for the online scheduling problem.
+\newblock {\em SIAM Journal on Computing}, 32(3):717--735, 2003.
+\newblock
+  \href{https://doi.org/10.1137/S0097539702403438}{doi:10.1137/S0097539702403438}.
+
+\bibitem{tichy}
+Tom{\'a}{\v s} Tich{\'y}.
+\newblock Randomized on-line scheduling on three processors.
+\newblock {\em Operations Research Letters}, 32(2):152--158, 2004.
+\newblock
+  \href{https://doi.org/10.1016/j.orl.2003.05.003}{doi:10.1016/j.orl.2003.05.003}.
+
+\bibitem{xiao}
+Junwen Xiao and Zhiyi Tan.
+\newblock Improved lower bounds for online parallel machine scheduling.
+\newblock \href{https://arxiv.org/abs/2611.32565v1}{arXiv:2611.32565v1}, 2026.
+
+\bibitem{instances}
+Junwen Xiao and Zhiyi Tan.
+\newblock Instances for proving lower bounds on different machines.
+\newblock
+  \href{https://github.com/jwx625/online-makespan-lower-bound-instances/tree/b8b7720cba834403293d002891a4d629de18fa97}{Supplementary
+  data, instances I1 and I42}, 2026.
+
+\end{thebibliography}

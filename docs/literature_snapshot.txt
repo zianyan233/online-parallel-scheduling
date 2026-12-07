@@ -1,0 +1,75 @@
+(ti:scheduling OR ti:makespan OR ti:"strip packing" OR ti:"load balancing") 72
+((abs:"identical machines" OR abs:"parallel machines" OR abs:makespan) AND (abs:online OR abs:"on-line")) 5
+Deduplicated records 72
+title http://arxiv.org/abs/2611.31869v2 RankServe: Rank-Aware CPU-GPU Scheduling for Memory-Constrained MoE Serving
+title http://arxiv.org/abs/2611.32078v1 Iterative Identification of Aperiodic Sampled-Data Systems via Affine LPV Models Scheduled by the Sampling Interval
+title http://arxiv.org/abs/2611.32484v1 Quantum Switches Under Congestion: Stabilization, Scheduling, and Performance
+title http://arxiv.org/abs/2611.32545v1 RePrism: Joint Request and Representation Scheduling for LLM Agent Serving
+screened http://arxiv.org/abs/2611.32565v1 Improved Lower Bounds for Online Parallel Machine Scheduling
+screened http://arxiv.org/abs/2611.32688v1 Contiguous Monotone Moldable Job Scheduling
+title http://arxiv.org/abs/2611.32691v1 Load Balancing Neurons: Firing-Rate Control Sustains Plasticity in Continual Learning
+title http://arxiv.org/abs/2611.32963v1 From Historical Schedules to On-Sky Control: Autonomous Scheduling on the 4-m Blanco Telescope
+title http://arxiv.org/abs/2611.34148v1 Ground Your Steps: Optimizing Sampling Schedules in Flow Matching Robot Policies
+title http://arxiv.org/abs/2611.34419v1 Decision-Focused Learning for Multistage Stochastic Programs, with Application to Power Network Repair Scheduling
+title http://arxiv.org/abs/2611.34869v1 Pinwheel Scheduling is PSPACE-Complete
+title http://arxiv.org/abs/2611.35064v1 Interactive Compiler Scheduling by Navigation
+title http://arxiv.org/abs/2611.35215v1 MoSAIC-X: Architecture-Aware Scheduling of Tiled Neural-Network Kernels on GPUs via Solver-Calibrated Priority Search
+title http://arxiv.org/abs/2611.35429v1 Resolving an Idle-Time Accounting Hazard in Linux Load Balancing
+title http://arxiv.org/abs/2611.35533v1 Information Value-Driven Neurosymbolic Scheduling for Wireless Physical AI Inference
+screened http://arxiv.org/abs/2611.35655v1 EvoScore: LLM-Guided Evolutionary Program Search for Online Two-Dimensional Strip-Packing Heuristics
+title http://arxiv.org/abs/2611.35986v1 (Near-)Pareto-Optimal Synthesized OS-Level Scheduling for Serverless Systems
+title http://arxiv.org/abs/2611.36086v1 Chase: Arbitrage-Aware Scheduling for Geo-Distributed AI Infrastructure
+title http://arxiv.org/abs/2611.36304v1 Memory-Aware Scheduling of Large Task Graphs
+title http://arxiv.org/abs/2611.36791v1 Geometric Decomposition of Generative Feature Shift with an Application to Classifier-Free Guidance Scheduling
+title http://arxiv.org/abs/2611.36851v1 Presage: Server-Aware Configuration and Predictive Scheduling for LLM Agent Serving
+title http://arxiv.org/abs/2611.37291v1 Resilient Coalition Formation with Proactive Scheduling and Outage Management for Energy Management
+title http://arxiv.org/abs/2611.37501v1 CoptV2X: Coupling-Aware Bilevel Optimization for V2X Perception Model Compression and Backend Scheduling
+title http://arxiv.org/abs/2611.37541v1 Collaborative Forcing: eRank-Guided Burst Scheduling for Autoregressive Video Generation
+screened http://arxiv.org/abs/2611.37623v1 Online Scheduling with Predicted Order of Processing Times
+title http://arxiv.org/abs/2611.37651v1 A Comparative Formal Verification Framework for General-Purpose CPU Scheduling in Rocq
+title http://arxiv.org/abs/2611.37710v1 Learning Dual-Continuous-Time Schedules for Diffusion Caching
+screened http://arxiv.org/abs/2611.38209v1 An Improved Lower Bound for Randomized Online Scheduling
+title http://arxiv.org/abs/2611.38259v1 A Constant-Factor Approximation for Economic Lot Scheduling
+screened http://arxiv.org/abs/2611.38415v1 Improved Bounds for Online Makespan Scheduling on Related Machines
+title http://arxiv.org/abs/2611.38629v2 JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference
+title http://arxiv.org/abs/2611.38995v1 BindAdapt: Joint Camera-Computation Scheduling for Persistent Target Identity in PTZ Tracking
+title http://arxiv.org/abs/2611.39267v1 AoGS: A Freshness Metric for Wireless View Scheduling in Dynamic 3D Gaussian Splatting
+title http://arxiv.org/abs/2611.39329v1 Improved Sparsification for Load Balancing
+title http://arxiv.org/abs/2611.39560v1 Regret for Age-of-Information Scheduling under Non-Stationary Channels
+title http://arxiv.org/abs/2611.39711v1 Efficient Scheduling Exploration for Secure DNN Accelerators
+title http://arxiv.org/abs/2611.40366v1 Planning Ahead Under Rate Limits: Rolling-Horizon CP-SAT Scheduling for Heterogeneous LLM Agent Fleets
+title http://arxiv.org/abs/2611.40374v1 CAMPA: A Cross-Algorithm Multithreaded PQC Accelerator with Dynamic Scheduling
+title http://arxiv.org/abs/2611.40946v1 RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling
+title http://arxiv.org/abs/2611.41038v1 Calibrate to the Clock, Not to FLOPs: Token Reduction Schedules for Vision Transformers
+title http://arxiv.org/abs/2612.00091v1 Gradient-Aware Scheduling: Coupling Curriculum and Staleness for Async Reinforcement Learning
+title http://arxiv.org/abs/2612.00312v1 Voice Call Capacity of LEO NR-NTN: Impact of Robust Header Compression and Semi-Persistent Scheduling
+title http://arxiv.org/abs/2612.00500v1 Policy-Drift-Aware Cognitive Scheduling of Self-Improving Agents for Shared Wi-Fi Networks
+title http://arxiv.org/abs/2612.00838v1 Energy Scheduling in Low Power Practical and Off-Grid DC Nanogrid for Energy Trading
+title http://arxiv.org/abs/2612.01241v1 Joint Workflow Scheduling and Resource Allocation for Terahertz-Interconnected Hybrid Quantum-Classical Data Centers
+title http://arxiv.org/abs/2612.01561v1 An Autonomous Power-of-Two-Choices Layer-4 Load Balancer for Programmable Switching ASICs
+screened http://arxiv.org/abs/2612.02216v1 Online Demand Strip Packing: Absolute and Asymptotic Guarantees
+title http://arxiv.org/abs/2612.02642v1 Approximation Algorithms for Minimizing the Makespan in Distributed Proportionate Flow Shops
+title http://arxiv.org/abs/2612.03178v1 Exact Solutions for the Distributed Job Shop Scheduling Problem
+title http://arxiv.org/abs/2612.03916v1 Semantic-Aware Scheduling in Heterogeneous Sensor Networks with Overlapping Coverage
+title http://arxiv.org/abs/2612.03939v1 Within-Epoch Augmentation Schedules as a Search Space
+title http://arxiv.org/abs/2612.04040v1 Predictive-reactive digital twin for thermal-aware scheduling in multi-part wire arc additive manufacturing
+title http://arxiv.org/abs/2612.04583v1 Deeper in the Tropics: Transferable Neural Scheduling on Switched Max-Plus Models
+title http://arxiv.org/abs/2612.05050v1 A dataset of scheduled railway and ferry services from Japan's 1925 national timetable
+title http://arxiv.org/abs/2612.05145v1 xInfer: Elastic Parallelism and Load Balancing for Long-Tail Offline LLM Inference
+title http://arxiv.org/abs/2612.05285v1 Learning a Unified Policy for Flexible Job-Shop Scheduling With Composable Timing Rules
+title http://arxiv.org/abs/2612.05786v1 Detection-Aware Beam Scheduling for Multi-Target Tracking in Phased-Array Radar Using Whittle-Index-Initialized Reinforcement Learning
+title http://arxiv.org/abs/2612.05917v1 Offloading Scientific Workflow Jobs Across Multi-Cluster Environments via Prediction-Based Makespan Simulation
+title http://arxiv.org/abs/2612.06136v1 AoI-Aware Joint Scheduling and Reconfiguration in Pinching-Antenna Uplinks via Hybrid-Action DRL
+screened http://arxiv.org/abs/2612.06240v2 Algorithms and Lower Bounds for Online Demand Strip Packing
+title http://arxiv.org/abs/2612.06453v1 Variance Path Diffusion: Per-Region Noise Schedules for Inpainting and Motion In-Betweening
+screened http://arxiv.org/abs/2612.06462v1 Non-Clairvoyant Scheduling with Lossy Preemption
+title http://arxiv.org/abs/2612.06748v1 HeatFlow: A Non-Autoregressive Solution to the Cloud Workflow Scheduling Problem
+title http://arxiv.org/abs/2612.06812v1 Grid-Aware Scheduling of Data Center Cooling and On-Site Batteries Using an Electro-Thermal Model
+title http://arxiv.org/abs/2612.07017v1 Implementing AUTOSAR OS Schedule Tables in an OSEK-Compatible Real-Time Operating System
+title http://arxiv.org/abs/2612.07180v1 AgentEOS-Bench: Benchmarking LLM Agents for Multi-Satellite Earth Observation Scheduling
+title http://arxiv.org/abs/2612.07211v1 A Reinforcement Learning Scheduling Switching Algorithm for Joint Communication and Control of Teleoperated Industrial Robots
+title http://arxiv.org/abs/2612.07298v1 EventGate: Event-Triggered Refresh Scheduling for Live Counter-Strike Round-Win Probability Displays
+title http://arxiv.org/abs/2612.07454v1 Hardware-Aware Scheduling and Resource Estimates with qLDPC Codes on Neutral-Atom Arrays
+title http://arxiv.org/abs/2612.07672v1 ISAC for AI: Sensing Scheduling for Training-Efficient Data Distributions in Federated Learning
+title http://arxiv.org/abs/2612.07723v1 Separating Rate from Signal in Per-Token Masking Schedules in Diffusion Language Models
+screened http://arxiv.org/abs/2612.07761v1 An EPTAS for Makespan Minimization on Uniform Machines

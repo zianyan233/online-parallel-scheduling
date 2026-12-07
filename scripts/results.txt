@@ -1,0 +1,20 @@
+game 4 target 4304999/2484899 won True visited 2382 offline prefixes 139 certificate nodes 1627 leaves 1144 minimum 4304999/2484899
+beta interval 7075612547574956673041/9444732965739290427392 28302450190299826692165/37778931862957161709568
+game 5 target 174915961/100000000 won True visited 72 offline prefixes 31 certificate nodes 72 leaves 36 minimum 195899221709/111996194980
+game 5 target 43729/25000 won False visited 32 offline prefixes 31 certificate nodes 0 leaves 0 minimum None
+game 6 target 26745/15074 won True visited 29539 offline prefixes 49 certificate nodes 29539 leaves 21393 minimum 26745/15074
+m=4 nodes=1627 leaves=1144 distinct_leaf_OPT=124 max_depth=29 minimum=4304999/2484899
+m=5 nodes=72 leaves=36 distinct_leaf_OPT=25 max_depth=31 minimum=195899221709/111996194980
+m=6 nodes=29539 leaves=21393 distinct_leaf_OPT=41 max_depth=49 minimum=26745/15074
+m=8192 phases=37 jobs=303105 verified_class_prefixes=4309 max_prefix_bins=8192 terminal_bins=8185 ratio=1888300/1000000
+m=8193 phases=37 jobs=303142 verified_class_prefixes=4313 max_prefix_bins=8193 terminal_bins=8187 ratio=1888300/1000000
+matched all 37 phase minima and final job 1274404159782524860820514694
+sum of phase minima 1132053215134816833866863203 terminal ratio at least 2406457374917341694687377897/1274404159782524860820514694
+coprime lift valid for every m >= 67100672
+m=4 certified=4304999/2484899 comparison=14350/8283 gain=6067/20582418417
+m=6 certified=26745/15074 comparison=11089001/6250000 gain=324463/47106250000
+m=8192 certified=18883/10000 comparison=1887111/1000000 gain=1189/1000000
+m=5 exact root bracket (7075612547574956673041/9444732965739290427392,28302450190299826692165/37778931862957161709568); replica below algebraic bound
+m=3 jobs=[1, 1, 1, 2, 2, 2, 4, 6, 10] stops=[3, 6, 7, 8, 9] masses=[0, 0, 5, 7, 10]/22 exact_dual=29/22 classical=27/19
+m=4 jobs=[1, 1, 1, 1, 2, 2, 2, 2, 4, 5, 7, 9] stops=[4, 8, 9, 10, 11, 12] masses=[0, 3, 4, 6, 7, 0]/20 exact_dual=7/5 classical=256/175
+m=5 jobs=[1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 4, 5, 6, 8, 10] stops=[5, 10, 11, 12, 13, 14, 15] masses=[0, 3, 4, 5, 6, 8, 0]/26 exact_dual=19/13 classical=3125/2101
